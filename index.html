@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Una invitación especial</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Segoe UI',sans-serif;
+}
+
+body{
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+background:linear-gradient(-45deg,#7d8ee8,#a59be9,#ffc9b3,#ffd9c8);
+background-size:400% 400%;
+animation:fondo 12s ease infinite;
+padding:20px;
+}
+
+@keyframes fondo{
+0%{background-position:0% 50%;}
+50%{background-position:100% 50%;}
+100%{background-position:0% 50%;}
+}
+
+.card{
+background:white;
+width:100%;
+max-width:750px;
+padding:45px;
+border-radius:30px;
+box-shadow:0 20px 60px rgba(0,0,0,.15);
+text-align:center;
+}
+
+h1{
+font-size:2.4rem;
+color:#222;
+margin-bottom:20px;
+}
+
+.descripcion{
+font-size:1.1rem;
+line-height:1.7;
+color:#555;
+}
+
+.contador{
+display:flex;
+justify-content:center;
+gap:15px;
+margin:35px 0;
+flex-wrap:wrap;
+}
+
+.bloque{
+background:#f8f8f8;
+padding:20px;
+border-radius:15px;
+min-width:110px;
+}
+
+.numero{
+font-size:2rem;
+font-weight:bold;
+color:#222;
+}
+
+.label{
+font-size:.9rem;
+color:#777;
+}
+
+.fecha{
+background:#fff5ef;
+padding:20px;
+border-radius:15px;
+margin-bottom:25px;
+font-size:1.05rem;
+color:#444;
+}
+
+.botones{
+display:flex;
+justify-content:center;
+gap:15px;
+flex-wrap:wrap;
+}
+
+button{
+padding:15px 25px;
+border:none;
+border-radius:12px;
+cursor:pointer;
+font-size:1rem;
+transition:.3s;
+}
+
+button:hover{
+transform:translateY(-3px);
+}
+
+.btn1{
+background:white;
+border:1px solid #ddd;
+}
+
+.btn2{
+background:#ff8d5b;
+color:white;
+}
+
+footer{
+margin-top:30px;
+color:#888;
+font-size:.9rem;
+}
+
+</style>
+</head>
+<body>
+
+<div class="card">
+
+<h1>¿Qué tal si compartimos una buena comida este viernes? 😊</h1>
+
+<p class="descripcion">
+Me encantaría invitarte a cenar y pasar un rato agradable conversando.
+<br><br>
+Sin presiones, solo buena compañía y una noche diferente.
+</p>
+
+<div class="contador">
+
+<div class="bloque">
+<div id="dias" class="numero">00</div>
+<div class="label">DÍAS</div>
+</div>
+
+<div class="bloque">
+<div id="horas" class="numero">00</div>
+<div class="label">HORAS</div>
+</div>
+
+<div class="bloque">
+<div id="minutos" class="numero">00</div>
+<div class="label">MINUTOS</div>
+</div>
+
+<div class="bloque">
+<div id="segundos" class="numero">00</div>
+<div class="label">SEGUNDOS</div>
+</div>
+
+</div>
+
+<div class="fecha">
+📅 Viernes 12 de junio · 7:30 PM
+</div>
+
+<div class="botones">
+
+<button class="btn1"
+onclick="responder('Claro que me gustaría salir contigo 😊')">
+Claro que me gustaría salir contigo 😊
+</button>
+
+<button class="btn2"
+onclick="responder('Te espero el viernes con gusto 😊')">
+Te espero el viernes con gusto 😊
+</button>
+
+</div>
+
+<footer>
+Espero verte el viernes 🍽️
+</footer>
+
+</div>
+
+<script>
+
+const fecha = new Date("2026-06-12T19:30:00").getTime();
+
+setInterval(()=>{
+
+const ahora = new Date().getTime();
+const diferencia = fecha - ahora;
+
+const dias = Math.floor(diferencia/(1000*60*60*24));
+const horas = Math.floor((diferencia%(1000*60*60*24))/(1000*60*60));
+const minutos = Math.floor((diferencia%(1000*60*60))/(1000*60));
+const segundos = Math.floor((diferencia%(1000*60))/1000);
+
+document.getElementById("dias").innerHTML=dias;
+document.getElementById("horas").innerHTML=horas;
+document.getElementById("minutos").innerHTML=minutos;
+document.getElementById("segundos").innerHTML=segundos;
+
+},1000);
+
+function responder(texto){
+
+const telefono = "593998481344";
+
+const mensaje = encodeURIComponent(
+`${texto}
+
+Acabo de ver tu invitación 🍽️`
+);
+
+window.open(
+`https://wa.me/${telefono}?text=${mensaje}`,
+'_blank'
+);
+
+}
+
+</script>
+
+</body>
+</html>
